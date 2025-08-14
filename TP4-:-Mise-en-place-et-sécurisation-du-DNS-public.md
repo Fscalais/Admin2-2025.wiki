@@ -73,4 +73,5 @@ docker run -d --name=dns \
 <img width="1091" height="437" alt="image" src="https://github.com/user-attachments/assets/5c9da667-a6bc-4287-9be5-4c6bdf2cfc83" />  
 <img width="1098" height="453" alt="image" src="https://github.com/user-attachments/assets/8bae8f8a-3f5a-4c85-862d-49d85ae9c7d0" />
 
+<img width="821" height="1173" alt="floephec cloud-2025-08-14-17_14_41-UTC" src="https://github.com/user-attachments/assets/23fa64f1-5173-46c0-b1f5-36a880950ee8" />
 
