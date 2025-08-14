@@ -1,5 +1,5 @@
-1) Authentification SSH par clés (Windows → VPS)
-`ssh-keygen -t ed25519 -C "florian.scalais@hotmail.com" -f $env:USERPROFILE\.ssh\id_ed25519
+1) Authentification SSH par clés (Windows → VPS)  
+`ssh-keygen -t ed25519 -C "florian.scalais@hotmail.com" -f $env:USERPROFILE\.ssh\id_ed25519  
 Get-Content $env:USERPROFILE\.ssh\id_ed25519.pub | Set-Clipboard`
 
 1.2 Ajout de la clé sur le serveur via la console OVH
