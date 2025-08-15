@@ -85,10 +85,33 @@ http {
   }
 }`  
 
+### Certbot  
+Ajouter dans le Compose  
+`web:
+  volumes:
+    - ./certbot-www:/var/www/certbot
+    - ./letsencrypt:/etc/letsencrypt
+`  
+### Obtenir le certificat  
+`
+docker compose up -d
+# test du webroot
+mkdir -p ./certbot-www/.well-known/acme-challenge
+echo ok > ./certbot-www/.well-known/acme-challenge/ping
+curl -I http://www.floephec.cloud/.well-known/acme-challenge/ping  # => 200 OK
+
+# cert pour www
+docker compose exec web certbot certonly --webroot \
+  -w /var/www/certbot \
+  -d www.floephec.cloud \
+  --email he202124@students.ephec.be --agree-tos --non-interactive
+`  
+
+
 ## Test  
 `docker compose exec web nginx -t
 docker compose restart web  
 curl -I https://www.floephec.cloud/
 curl -I https://blog.floephec.cloud/  
 
-`
+`  
