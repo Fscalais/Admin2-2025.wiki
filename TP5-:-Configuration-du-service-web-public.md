@@ -1,6 +1,7 @@
 ### Création de l'environnement de travail  
 `mkdir -p ~/web/{html/{www,blog},php,config}`  
 
+
 ## Configuration serveur web  
 ### Site web statique  
 index.html  
@@ -65,7 +66,8 @@ http {
     index index.html;
     root /var/www/html/blog/;
   }
-}`  
+}
+`  
 
 Dockerfile  
 `FROM nginx:1.27
@@ -200,3 +202,5 @@ Vérification
 `curl -H "Host: www.m1-3.ephec-ti.be" http://localhost
 curl -H "Host: blog.m1-3.ephec-ti.be" http://localhost
 curl -H "Host: www.m1-3.ephec-ti.be" http://localhost/products.php`  
+
+
