@@ -138,3 +138,65 @@ $result = mysqli_query($connect,"SELECT id, product_name, product_price FROM pro
 Lancement container PHP  
 `docker run --name php --rm -d --mount type=bind,source=$(pwd)/html/www,target=/var/www/html/www php`  
 
+### Docker Compose  
+`services:
+  db:
+    image: mariadb:11
+    container_name: db
+    restart: unless-stopped
+    env_file:
+      - db/root.env
+      - db/db.env
+    volumes:
+      - dbdata:/var/lib/mysql
+      - ./sql:/docker-entrypoint-initdb.d:ro
+      - ./db/my-resolve.cnf:/etc/mysql/conf.d/my-resolve.cnf:ro
+    networks:
+      - db_net
+
+  php:
+    build: ./php
+    container_name: php
+    restart: unless-stopped
+    env_file:
+      - db/db.env
+    volumes:
+      - ./html:/var/www/html:ro
+    depends_on:
+      - db
+    networks:
+      - dmz
+      - db_net
+
+  web:
+    build: ./nginx
+    container_name: web
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./html:/var/www/html:ro
+      - ./certs:/etc/ssl/local:ro
+      - ./letsencrypt:/etc/letsencrypt
+      - ./certbot-www:/var/www/certbot
+    depends_on:
+      - php
+    networks:
+      - dmz
+
+networks:
+  dmz:
+  db_net:
+
+volumes:
+  dbdata:`  
+
+Démarrer le Docker Compose  
+docker compose up -d  
+
+Vérification  
+`curl -H "Host: www.m1-3.ephec-ti.be" http://localhost
+curl -H "Host: blog.m1-3.ephec-ti.be" http://localhost
+curl -H "Host: www.m1-3.ephec-ti.be" http://localhost/products.php`  
