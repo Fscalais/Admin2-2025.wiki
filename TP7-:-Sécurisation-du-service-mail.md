@@ -1,3 +1,52 @@
+# Préparatif DNS  
+A → mail.tondomaine.tld → IP du VPS  
+MX → priorité 10, cible mail.tondomaine.tld.  
+PTR de l’IP → mail.tondomaine.tld
+
+## Ouvrir port 25, 465, 587, 993  
+
+# Récupérer docker-mailserver  
+```
+DMS_GITHUB_URL="https://raw.githubusercontent.com/docker-mailserver/docker-mailserver/master"
+wget "$DMS_GITHUB_URL/compose.yaml"
+wget "$DMS_GITHUB_URL/mailserver.env"
+
+```
+
+# Modifier le docker-compose.yml  
+hostname: mail.tondomaine.tld  
+Dans mailserver.env : SSL_TYPE=letsencrypt  
+```
+volumes:
+  - /etc/letsencrypt:/etc/letsencrypt:ro
+```
+
+## Démarrer et créer les comptes 
+``` 
+docker compose up -d
+docker exec -ti mailserver setup email add alice@tondomaine.tld 'motdepasse'
+docker exec -ti mailserver setup email add bob@tondomaine.tld   'motdepasse'
+docker exec -ti mailserver setup alias add postmaster@tondomaine.tld alice@tondomaine.tld
+```
+
+## Authentifier le domaine (SPF, DKIM et DMARC)  
+### Dans la zone DNS  
+```
+@ IN TXT "v=spf1 mx -all"
+```
+
+### Dans DNS  
+```
+_dmarc IN TXT "v=DMARC1; p=quarantine; rua=mailto:dmarc@tondomaine.tld; ruf=mailto:dmarc@tondomaine.tld; adkim=s; aspf=s; fo=1"
+```
+
+## Anti-spam  
+### Dans mailserver.env  
+```
+ENABLE_SPAMASSASSIN=1
+
+```
+
 # Vérification  
 ## Conteneur tourne  
 <img width="1816" height="77" alt="image" src="https://github.com/user-attachments/assets/82ee9446-e95a-485c-b40a-23cc7622c516" />  
