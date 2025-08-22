@@ -103,6 +103,7 @@ docker run -d --name=dns \
 
 ### utilisateur non privilégié  
 
+<img width="1074" height="394" alt="image" src="https://github.com/user-attachments/assets/1d2c6d16-7657-421c-8b67-4b5d37aadfd6" />
 
 
 ### DB isolé de nginx  
@@ -115,6 +116,7 @@ docker run -d --name=dns \
 ### www et blog : certificats valides  
 <img width="572" height="407" alt="image" src="https://github.com/user-attachments/assets/352e8f30-f7bf-44a1-96d6-bee0597bc452" />
 
+<img width="615" height="133" alt="image" src="https://github.com/user-attachments/assets/f1b0571c-675f-4e2f-8e5e-0694a8c12437" />
 
 
 
