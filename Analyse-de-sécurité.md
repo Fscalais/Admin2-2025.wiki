@@ -39,7 +39,6 @@
 # Vulnérabilités et menaces  
 
 
-# | Menace | Probabilité | Impact | Estimation du risque | Contre-mesure (mise en œuvre)
 -- | -- | -- | -- | -- | --
 1 | Accès SSH non autorisé au VPS | Moyenne | Fort | Fort | Auth par clé SSH, désactiver PasswordAuthentication, UFW minimal, Fail2ban sur SSH, mises à jour OS.
 2 | Secrets exposés (.env, clé DKIM, clés Let’s Encrypt) | Moyenne | Fort | Fort | Ne pas versionner (.gitignore), droits restrictifs, volumes dédiés, rotation des secrets.
