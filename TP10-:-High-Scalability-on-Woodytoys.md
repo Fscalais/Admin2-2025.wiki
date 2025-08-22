@@ -1,3 +1,4 @@
+
 # Verification  
 ## 3 Micro-services (api_misc, api_products, api_orders)  
 <img width="1459" height="671" alt="image" src="https://github.com/user-attachments/assets/45f22936-1d8a-4ed7-9a9e-f44be491510b" />
