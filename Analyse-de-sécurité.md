@@ -39,7 +39,6 @@
 # Vulnérabilités et menaces  
 
 
--- | -- | -- | -- | -- | --
 1 | Accès SSH non autorisé au VPS | Moyenne | Fort | Fort | Auth par clé SSH, désactiver PasswordAuthentication, UFW minimal, Fail2ban sur SSH, mises à jour OS.
 2 | Secrets exposés (.env, clé DKIM, clés Let’s Encrypt) | Moyenne | Fort | Fort | Ne pas versionner (.gitignore), droits restrictifs, volumes dédiés, rotation des secrets.
 3 | Vulnérabilité Nginx/PHP/MariaDB/Bind (CVE) | Forte | Fort | Fort | Images pinnées + mises à jour, modules minimaux, ports publiés stricts, non-root quand possible.
