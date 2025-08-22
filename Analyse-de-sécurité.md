@@ -38,6 +38,7 @@
 
 # Vulnérabilités et menaces  
 
+
 # | Menace | Probabilité | Impact | Estimation du risque | Contre-mesure (mise en œuvre)
 -- | -- | -- | -- | -- | --
 1 | Accès SSH non autorisé au VPS | Moyenne | Fort | Fort | Auth par clé SSH, désactiver PasswordAuthentication, UFW minimal, Fail2ban sur SSH, mises à jour OS.
@@ -55,5 +56,8 @@
 13 | Interception d’e-mails | Moyenne | Moyen | Moyen | Auth obligatoire sous TLS (465/587/993), STARTTLS sur 587, opportunistic TLS sur 25.
 14 | Open-relay / bruteforce SMTP | Moyenne | Fort | Fort | Submission authentifiée, reject_unauth_destination, mots de passe forts, Fail2ban SMTP, limites de débit.
 15 | Corruption / perte des données DB | Faible | Fort | Moyen | Dumps compressés + rétention, restauration testée, sauvegarde hors hôte.
+
+
+
 
 
