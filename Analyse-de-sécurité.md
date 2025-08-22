@@ -37,9 +37,7 @@
 
 
 # Vulnérabilités et menaces  
-<html>
-<body>
-<!--StartFragment--><html><head></head><body>
+
 # | Menace | Probabilité | Impact | Estimation du risque | Contre-mesure (mise en œuvre)
 -- | -- | -- | -- | -- | --
 1 | Accès SSH non autorisé au VPS | Moyenne | Fort | Fort | Auth par clé SSH, désactiver PasswordAuthentication, ufw minimal, Fail2ban sur SSH, mises à jour OS.
@@ -58,7 +56,4 @@
 14 | Open-relay / bruteforce SMTP | Moyenne | Fort | Fort | Submission authentifiée, reject_unauth_destination, mots de passe forts, Fail2ban SMTP, limites de débit.
 15 | Corruption / perte des données DB | Faible | Fort | Moyen | Dumps compressés + rétention, restauration testée, sauvegarde hors hôte.
 
-</body></html><!--EndFragment-->
-</body>
-</html>
 
