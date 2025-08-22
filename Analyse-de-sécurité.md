@@ -40,17 +40,17 @@
 
 # | Menace | Probabilité | Impact | Estimation du risque | Contre-mesure (mise en œuvre)
 -- | -- | -- | -- | -- | --
-1 | Accès SSH non autorisé au VPS | Moyenne | Fort | Fort | Auth par clé SSH, désactiver PasswordAuthentication, ufw minimal, Fail2ban sur SSH, mises à jour OS.
+1 | Accès SSH non autorisé au VPS | Moyenne | Fort | Fort | Auth par clé SSH, désactiver PasswordAuthentication, UFW minimal, Fail2ban sur SSH, mises à jour OS.
 2 | Secrets exposés (.env, clé DKIM, clés Let’s Encrypt) | Moyenne | Fort | Fort | Ne pas versionner (.gitignore), droits restrictifs, volumes dédiés, rotation des secrets.
 3 | Vulnérabilité Nginx/PHP/MariaDB/Bind (CVE) | Forte | Fort | Fort | Images pinnées + mises à jour, modules minimaux, ports publiés stricts, non-root quand possible.
 4 | Certificat TLS expiré | Moyenne | Moyen | Moyen | certbot renew + cron, reload Nginx/MTA, supervision des dates d’expiration.
-5 | MITM / trafic Web non chiffré | Moyenne | Fort | Fort | Redirection 80→443, TLS 1.2/1.3, suites fortes, (optionnel: HSTS).
+5 | MITM / trafic Web non chiffré | Moyenne | Fort | Fort | Redirection 80→443, TLS 1.2/1.3, suites fortes (optionnel : HSTS).
 6 | Injection SQL via le site | Moyenne | Fort | Fort | Compte DB read-only limité à php%, requêtes préparées, validation d’entrées, réseau db_net.
 7 | Exécution de code via PHP / upload malveillant | Moyenne | Fort | Fort | Restreindre uploads, désactiver fonctions dangereuses, séparer droits, revue de code.
 8 | DDoS sur Web/DNS/Mail | Moyenne | Fort | Fort | Anti-DDoS OVH, limites Nginx (limit_req), postfix smtpd_client_message_rate_limit, cache/CDN si possible.
 9 | Panne matérielle / perte hôte | Faible | Fort | Moyen | Volumes persistants, backups réguliers + tests de restore, docs de reprise.
 10 | DNS indisponible / dépendance à 1 seul NS | Moyenne | Moyen | Moyen | Deux NS sur IP distinctes (ns1 + ns2), TTL adaptés, monitoring.
-11 | Compromission de la zone DNS | Faible | Fort | Moyen | RNDC clé, allow-transfer { none; }, DNSSEC signé, droits fichiers bind corrects.
+11 | Compromission de la zone DNS | Faible | Fort | Moyen | Clé RNDC, allow-transfer { none; }, DNSSEC signé, droits fichiers bind corrects.
 12 | Usurpation d’identité par mail | Moyenne | Moyen | Moyen | SPF (v=spf1 mx -all), DKIM signé, DMARC p=reject; adkim=s; aspf=s; rua=….
 13 | Interception d’e-mails | Moyenne | Moyen | Moyen | Auth obligatoire sous TLS (465/587/993), STARTTLS sur 587, opportunistic TLS sur 25.
 14 | Open-relay / bruteforce SMTP | Moyenne | Fort | Fort | Submission authentifiée, reject_unauth_destination, mots de passe forts, Fail2ban SMTP, limites de débit.
