@@ -68,4 +68,6 @@
   </tbody>
 </table>
 
+# Schéma réseau  
+<img width="805" height="579" alt="image" src="https://github.com/user-attachments/assets/3a9528c1-1276-41fb-ab50-abe58c34db91" />
 
