@@ -1,14 +1,19 @@
 #  Création de l'environnement de travail  
-```mkdir -p ~/web/{html/{www,blog},php,config}```  
+```
+mkdir -p ~/web/{html/{www,blog},php,config}
+```  
 
 
 # Configuration serveur web  
 ## Site web statique  
 ### index.html  
-```<!doctype html><h1>WoodyToys — WWW (TP5)</h1><p>Groupe: floephec</p>```  
+```
+<!doctype html><h1>WoodyToys — WWW (TP5)</h1><p>Groupe: floephec</p>
+```  
 
 ### nginx.conf  
-```events {}
+```
+events {}
 
 http {
   log_format log_per_virtualhost '[$host] $remote_addr [$time_local] $status "$request" $body_bytes_sent';
@@ -70,7 +75,8 @@ http {
 ```  
 
 ### Dockerfile  
-```FROM nginx:1.27
+```
+FROM nginx:1.27
 RUN apt-get update && apt-get install -y --no-install-recommends \
       certbot python3-certbot-nginx ca-certificates \
     && rm -rf /var/lib/apt/lists/*  
@@ -78,16 +84,19 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 ## Site web dynamique  
 ### Installation MariaDB  
-```sudo apt update  
+```
+sudo apt update  
 sudo apt install mariadb-client -y  
 ```
 
 ### Lancement container MariaDB  
-```docker run --name db -e MYSQL_ROOT_PASSWORD=mypass --rm -d mariadb
+```
+docker run --name db -e MYSQL_ROOT_PASSWORD=mypass --rm -d mariadb
 ```  
 
 ### Création DB avec User privilégié  
-```CREATE DATABASE IF NOT EXISTS woodytoys;
+```
+CREATE DATABASE IF NOT EXISTS woodytoys;
 USE woodytoys;
 CREATE TABLE IF NOT EXISTS products (
   id MEDIUMINT(8) UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -111,13 +120,15 @@ FLUSH PRIVILEGES;
 ```  
   
 ### Dockerfile pour PHP  
-```FROM php:8.3-fpm
+```
+FROM php:8.3-fpm
 RUN docker-php-ext-install mysqli
 WORKDIR /var/www/html
 ```  
 
 ### Script PHP  
-```<?php
+```
+<?php
 $dbname = getenv('MARIADB_DATABASE');
 $dbuser = getenv('MARIADB_USER');
 $dbpass = getenv('MARIADB_PASSWORD');
@@ -142,11 +153,13 @@ $result = mysqli_query($connect,"SELECT id, product_name, product_price FROM pro
 ```  
 
 ### Lancement container PHP  
-```docker run --name php --rm -d --mount type=bind,source=$(pwd)/html/www,target=/var/www/html/www php
+```
+docker run --name php --rm -d --mount type=bind,source=$(pwd)/html/www,target=/var/www/html/www php
 ```   
 
 ### Docker Compose  
-```services:
+```
+services:
   db:
     image: mariadb:11
     container_name: db
@@ -202,11 +215,13 @@ volumes:
 ```  
 
 ### Démarrer le Docker Compose  
-```docker compose up -d 
+```
+docker compose up -d 
  ```
 
 ### Vérification  
-```curl -H "Host: www.m1-3.ephec-ti.be" http://localhost  
+```
+curl -H "Host: www.m1-3.ephec-ti.be" http://localhost  
 curl -H "Host: blog.m1-3.ephec-ti.be" http://localhost  
 curl -H "Host: www.m1-3.ephec-ti.be" http://localhost/products.php
 ```  
