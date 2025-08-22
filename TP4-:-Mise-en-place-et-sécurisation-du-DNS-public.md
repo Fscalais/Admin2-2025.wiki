@@ -1,18 +1,16 @@
-1) Préparation sur le VPS  
-1.1 Arborescence  
+#  Préparation sur le VPS  
+##  Arborescence  
 `mkdir -p ~/services/dns/{zones,keys,state}`  
-
-1.2 Variables  
+##  Variables  
 `export IP_VPS="51.83.70.8"
 export ZONE="floephec.cloud"` 
-
-1.2 Pare-feu  
+##  Pare-feu  
 `sudo ufw allow 53/udp
 sudo ufw allow 53/tcp
 sudo ufw status verbose
 `  
 
-1.3 Fichier de zone  
+##  Fichier de zone  
 `$TTL 3600
 @   IN  SOA ns1.floephec.cloud. hostmaster.floephec.cloud. (
         2025081406 ; serial
@@ -34,12 +32,12 @@ ns2 IN  A    51.83.70.8
 www  IN  A   51.83.70.8
 ZONE`  
 
-1.4 Droit au suer bind  
+##  Droit au suer bind  
 `sudo chown -R 53:53 state
 sudo chmod 640 state/db.floephec.cloud
 sudo chmod 750 state`  
 
-1.5 Configuration Bind  
+##  Configuration Bind  
 `options {
   directory "/var/cache/bind";
   key-directory "/etc/bind/keys";
@@ -57,7 +55,7 @@ zone "floephec.cloud." {
   allow-transfer { none; };
 };`  
 
-1.6 Lancement conteneur Bind9  
+##  Lancement conteneur Bind9  
 `sudo chown -R 53:53 keys state
 sudo chmod 750 keys state  
 docker rm -f dns 2>/dev/null || true
