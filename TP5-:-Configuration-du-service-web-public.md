@@ -79,10 +79,12 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 ## Site web dynamique  
 ### Installation MariaDB  
 ```sudo apt update  
-sudo apt install mariadb-client -y```
+sudo apt install mariadb-client -y  
+```
 
 ### Lancement container MariaDB  
-```docker run --name db -e MYSQL_ROOT_PASSWORD=mypass --rm -d mariadb```  
+```docker run --name db -e MYSQL_ROOT_PASSWORD=mypass --rm -d mariadb
+```  
 
 ### Création DB avec User privilégié  
 ```CREATE DATABASE IF NOT EXISTS woodytoys;
@@ -105,12 +107,14 @@ ON DUPLICATE KEY UPDATE product_name=VALUES(product_name), product_price=VALUES(
 
 CREATE USER IF NOT EXISTS 'wt-user'@'php' IDENTIFIED BY 'wt-pwd';
 GRANT SELECT ON `woodytoys`.* TO 'wt-user'@'php';
-FLUSH PRIVILEGES;```  
+FLUSH PRIVILEGES;
+```  
   
 ### Dockerfile pour PHP  
 ```FROM php:8.3-fpm
 RUN docker-php-ext-install mysqli
-WORKDIR /var/www/html```  
+WORKDIR /var/www/html
+```  
 
 ### Script PHP  
 ```<?php
@@ -134,10 +138,12 @@ $result = mysqli_query($connect,"SELECT id, product_name, product_price FROM pro
   printf("<tr><td>%s</td><td>%s</td><td>%s</td></tr>",
     htmlspecialchars($row[0]), htmlspecialchars($row[1]), htmlspecialchars($row[2]));
 } ?>
-</table>```  
+</table>
+```  
 
 ### Lancement container PHP  
-```docker run --name php --rm -d --mount type=bind,source=$(pwd)/html/www,target=/var/www/html/www php```   
+```docker run --name php --rm -d --mount type=bind,source=$(pwd)/html/www,target=/var/www/html/www php
+```   
 
 ### Docker Compose  
 ```services:
@@ -192,14 +198,17 @@ networks:
   db_net:
 
 volumes:
-  dbdata:```  
+  dbdata:
+```  
 
 ### Démarrer le Docker Compose  
-```docker compose up -d  ```
+```docker compose up -d 
+ ```
 
 ### Vérification  
 ```curl -H "Host: www.m1-3.ephec-ti.be" http://localhost  
 curl -H "Host: blog.m1-3.ephec-ti.be" http://localhost  
-curl -H "Host: www.m1-3.ephec-ti.be" http://localhost/products.php```  
+curl -H "Host: www.m1-3.ephec-ti.be" http://localhost/products.php
+```  
 
 
