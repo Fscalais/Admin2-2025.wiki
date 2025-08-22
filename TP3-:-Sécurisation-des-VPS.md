@@ -3,13 +3,13 @@
 
 # Sécurisation SSH  
 ## Créer un user non-root  
-`sudo adduser <user>
+`sudo adduser <user>  
 sudo usermod -aG sudo,docker <user>`  
 
 ## Changer le port SSH  
-`Port 2222
-PermitRootLogin no
-PasswordAuthentication no
+`Port 2222  
+PermitRootLogin no  
+PasswordAuthentication no  
 PubkeyAuthentication yes`  
 
 ## Clés SSH  
@@ -23,23 +23,23 @@ PubkeyAuthentication yes`
 
 # Pare-feu  
 ## UFW  
-`sudo apt install -y ufw
-sudo ufw default deny incoming
-sudo ufw default allow outgoing
-sudo ufw allow 2222/tcp
-sudo ufw allow 53             
-sudo ufw enable
+`sudo apt install -y ufw  
+sudo ufw default deny incoming  
+sudo ufw default allow outgoing  
+sudo ufw allow 2222/tcp  
+sudo ufw allow 53               
+sudo ufw enable  
 sudo ufw status numbered`  
 
 # Fail2Ban  
-`sudo apt install -y fail2ban
+`sudo apt install -y fail2ban  
 sudo cp /etc/fail2ban/jail.conf /etc/fail2ban/jail.local`  
-`sudo systemctl enable --now fail2ban
+`sudo systemctl enable --now fail2ban  
 sudo fail2ban-client status sshd`  
 
 
 # Prise en main Docker  
-`docker --version`  
+`docker --version`    
 `sudo docker run --rm hello-world`  
 
 # Site statique en conteneur  
@@ -49,18 +49,18 @@ sudo fail2ban-client status sshd`
 `  
 
 # docker-compose.yml  
-`services:
-  web:
-    image: nginx:alpine
-    ports:
-      - "80:80"
-    volumes:
-      - ./html:/usr/share/nginx/html:ro
+`services:  
+  web:  
+    image: nginx:alpine  
+    ports:  
+      - "80:80"  
+    volumes:  
+      - ./html:/usr/share/nginx/html:ro  
     restart: unless-stopped`  
 
 # Démarrer  
-`docker compose up -d
-sudo ufw allow 80/tcp
+`docker compose up -d  
+sudo ufw allow 80/tcp  
 curl -I http://<ip_vps>`  
 
 
