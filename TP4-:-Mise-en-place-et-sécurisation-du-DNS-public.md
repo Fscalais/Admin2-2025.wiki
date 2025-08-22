@@ -1,17 +1,23 @@
 #  Préparation sur le VPS  
 ##  Arborescence  
-`mkdir -p ~/services/dns/{zones,keys,state}`  
+```
+mkdir -p ~/services/dns/{zones,keys,state}
+```  
 ##  Variables  
-`export IP_VPS="51.83.70.8"
-export ZONE="floephec.cloud"` 
+```
+export IP_VPS="51.83.70.8"
+export ZONE="floephec.cloud"
+``` 
 ##  Pare-feu  
-`sudo ufw allow 53/udp
+```
+sudo ufw allow 53/udp
 sudo ufw allow 53/tcp
 sudo ufw status verbose
-`  
+``` 
 
 ##  Fichier de zone  
-`$TTL 3600
+```
+$TTL 3600
 @   IN  SOA ns1.floephec.cloud. hostmaster.floephec.cloud. (
         2025081406 ; serial
         3600       ; refresh
@@ -30,15 +36,19 @@ ns2 IN  A    51.83.70.8
 ; Hôtes publics
 @    IN  A   51.83.70.8
 www  IN  A   51.83.70.8
-ZONE`  
+ZONE
+``` 
 
 ##  Droit au suer bind  
-`sudo chown -R 53:53 state
+```
+sudo chown -R 53:53 state
 sudo chmod 640 state/db.floephec.cloud
-sudo chmod 750 state`  
+sudo chmod 750 state
+```  
 
 ##  Configuration Bind  
-`options {
+```
+options {
   directory "/var/cache/bind";
   key-directory "/etc/bind/keys";
   version "not currently available";
@@ -53,10 +63,12 @@ zone "floephec.cloud." {
   inline-signing yes;
   dnssec-policy default;
   allow-transfer { none; };
-};`  
+};
+```  
 
 ##  Lancement conteneur Bind9  
-`sudo chown -R 53:53 keys state
+```
+sudo chown -R 53:53 keys state
 sudo chmod 750 keys state  
 docker rm -f dns 2>/dev/null || true
 docker run -d --name=dns \
@@ -67,7 +79,7 @@ docker run -d --name=dns \
   -v "$(pwd)/state:/var/cache/bind:rw" \
   internetsystemsconsortium/bind9:9.18 \
   -g -u bind -c /etc/bind/named.conf
-`  
+```  
 # Chaine de confiance DNSSEC pour floephec.cloud  
 <img width="821" height="1173" alt="floephec cloud-2025-08-14-17_14_41-UTC" src="https://github.com/user-attachments/assets/23fa64f1-5173-46c0-b1f5-36a880950ee8" />
 
