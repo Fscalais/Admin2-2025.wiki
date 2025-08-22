@@ -38,27 +38,33 @@
 
 # Vulnérabilités et menaces  
 
+<table>
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Menace</th>
+      <th>Probabilité</th>
+      <th>Impact</th>
+      <th>Estimation du risque</th>
+      <th>Contre-mesure (mise en œuvre)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>1</td><td>Accès SSH non autorisé au VPS</td><td>Moyenne</td><td>Fort</td><td>Fort</td><td>Auth par clé SSH, désactiver PasswordAuthentication, UFW minimal, Fail2ban sur SSH, mises à jour OS.</td></tr>
+    <tr><td>2</td><td>Secrets exposés (.env, clé DKIM, clés Let’s Encrypt)</td><td>Moyenne</td><td>Fort</td><td>Fort</td><td>Ne pas versionner (.gitignore), droits restrictifs, volumes dédiés, rotation des secrets.</td></tr>
+    <tr><td>3</td><td>Vulnérabilité Nginx/PHP/MariaDB/Bind (CVE)</td><td>Forte</td><td>Fort</td><td>Fort</td><td>Images pinnées + mises à jour, modules minimaux, ports publiés stricts, non-root quand possible.</td></tr>
+    <tr><td>4</td><td>Certificat TLS expiré</td><td>Moyenne</td><td>Moyen</td><td>Moyen</td><td>certbot renew + cron, reload Nginx/MTA, supervision des dates d’expiration.</td></tr>
+    <tr><td>5</td><td>MITM / trafic Web non chiffré</td><td>Moyenne</td><td>Fort</td><td>Fort</td><td>Redirection 80→443, TLS 1.2/1.3, suites fortes (optionnel : HSTS).</td></tr>
+    <tr><td>6</td><td>Injection SQL via le site</td><td>Moyenne</td><td>Fort</td><td>Fort</td><td>Compte DB read-only limité à php%, requêtes préparées, validation d’entrées, réseau db_net.</td></tr>
+    <tr><td>7</td><td>Exécution de code via PHP / upload malveillant</td><td>Moyenne</td><td>Fort</td><td>Fort</td><td>Restreindre uploads, désactiver fonctions dangereuses, séparer droits, revue de code.</td></tr>
+    <tr><td>8</td><td>DDoS sur Web/DNS/Mail</td><td>Moyenne</td><td>Fort</td><td>Fort</td><td>Anti-DDoS OVH, limites Nginx (limit_req), postfix smtpd_client_message_rate_limit, cache/CDN si possible.</td></tr>
+    <tr><td>9</td><td>Panne matérielle / perte hôte</td><td>Faible</td><td>Fort</td><td>Moyen</td><td>Volumes persistants, backups réguliers + tests de restore, docs de reprise.</td></tr>
+    <tr><td>10</td><td>DNS indisponible / dépendance à 1 seul NS</td><td>Moyenne</td><td>Moyen</td><td>Moyen</td><td>Deux NS sur IP distinctes (ns1 + ns2), TTL adaptés, monitoring.</td></tr>
+    <tr><td>11</td><td>Compromission de la zone DNS</td><td>Faible</td><td>Fort</td><td>Moyen</td><td>Clé RNDC, allow-transfer { none; }, DNSSEC signé, droits fichiers bind corrects.</td></tr>
+    <tr><td>12</td><td>Usurpation d’identité par mail</td><td>Moyenne</td><td>Moyen</td><td>Moyen</td><td>SPF (v=spf1 mx -all), DKIM signé, DMARC p=reject; adkim=s; aspf=s; rua=….</td></tr>
+    <tr><td>13</td><td>Interception d’e-mails</td><td>Moyenne</td><td>Moyen</td><td>Moyen</td><td>Auth obligatoire sous TLS (465/587/993), STARTTLS sur 587, opportunistic TLS sur 25.</td></tr>
+    <tr><td>14</td><td>Open-relay / bruteforce SMTP</td><td>Moyenne</td><td>Fort</td><td>Fort</td><td>Submission authentifiée, reject_unauth_destination, mots de passe forts, Fail2ban SMTP, limites de débit.</td></tr>
+    <tr><td>15</td><td>Corruption / perte des données DB</td><td>Faible</td><td>Fort</td><td>Moyen</td><td>Dumps compressés + rétention, restauration testée, sauvegarde hors hôte.</td></tr>
+  </tbody>
+</table>
 
-1 | Accès SSH non autorisé au VPS | Moyenne | Fort | Fort | Auth par clé SSH, désactiver PasswordAuthentication, UFW minimal, Fail2ban sur SSH, mises à jour OS.
-2 | Secrets exposés (.env, clé DKIM, clés Let’s Encrypt) | Moyenne | Fort | Fort | Ne pas versionner (.gitignore), droits restrictifs, volumes dédiés, rotation des secrets.
-3 | Vulnérabilité Nginx/PHP/MariaDB/Bind (CVE) | Forte | Fort | Fort | Images pinnées + mises à jour, modules minimaux, ports publiés stricts, non-root quand possible.
-4 | Certificat TLS expiré | Moyenne | Moyen | Moyen | certbot renew + cron, reload Nginx/MTA, supervision des dates d’expiration.
-5 | MITM / trafic Web non chiffré | Moyenne | Fort | Fort | Redirection 80→443, TLS 1.2/1.3, suites fortes (optionnel : HSTS).
-6 | Injection SQL via le site | Moyenne | Fort | Fort | Compte DB read-only limité à php%, requêtes préparées, validation d’entrées, réseau db_net.
-7 | Exécution de code via PHP / upload malveillant | Moyenne | Fort | Fort | Restreindre uploads, désactiver fonctions dangereuses, séparer droits, revue de code.
-8 | DDoS sur Web/DNS/Mail | Moyenne | Fort | Fort | Anti-DDoS OVH, limites Nginx (limit_req), postfix smtpd_client_message_rate_limit, cache/CDN si possible.
-9 | Panne matérielle / perte hôte | Faible | Fort | Moyen | Volumes persistants, backups réguliers + tests de restore, docs de reprise.
-10 | DNS indisponible / dépendance à 1 seul NS | Moyenne | Moyen | Moyen | Deux NS sur IP distinctes (ns1 + ns2), TTL adaptés, monitoring.
-11 | Compromission de la zone DNS | Faible | Fort | Moyen | Clé RNDC, allow-transfer { none; }, DNSSEC signé, droits fichiers bind corrects.
-12 | Usurpation d’identité par mail | Moyenne | Moyen | Moyen | SPF (v=spf1 mx -all), DKIM signé, DMARC p=reject; adkim=s; aspf=s; rua=….
-13 | Interception d’e-mails | Moyenne | Moyen | Moyen | Auth obligatoire sous TLS (465/587/993), STARTTLS sur 587, opportunistic TLS sur 25.
-14 | Open-relay / bruteforce SMTP | Moyenne | Fort | Fort | Submission authentifiée, reject_unauth_destination, mots de passe forts, Fail2ban SMTP, limites de débit.
-15 | Corruption / perte des données DB | Faible | Fort | Moyen | Dumps compressés + rétention, restauration testée, sauvegarde hors hôte.
-
-
-
-
-
-a | b
---|--
-1 | 2
