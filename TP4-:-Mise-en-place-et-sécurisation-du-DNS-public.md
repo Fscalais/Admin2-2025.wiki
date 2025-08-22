@@ -75,3 +75,48 @@ docker run -d --name=dns \
 
 <img width="821" height="1173" alt="floephec cloud-2025-08-14-17_14_41-UTC" src="https://github.com/user-attachments/assets/23fa64f1-5173-46c0-b1f5-36a880950ee8" />
 
+
+# Verification  
+## DNS  
+### dig renvoie une ip  
+<img width="659" height="37" alt="image" src="https://github.com/user-attachments/assets/8f2d52ab-994a-4947-857f-a747d424d472" />  
+
+### Zonemaster  
+<img width="1132" height="606" alt="image" src="https://github.com/user-attachments/assets/e357118f-1bd3-458f-a20c-01b21a4d04e6" />  
+
+### DNSSEC  
+<img width="1832" height="466" alt="image" src="https://github.com/user-attachments/assets/b3841e8a-8d66-4fe2-8cda-47270294488c" />  
+
+### named.conf + fichier de zone  
+<img width="772" height="438" alt="image" src="https://github.com/user-attachments/assets/2b5118a9-1683-4838-8c43-227e49175193" />  
+<img width="1889" height="764" alt="image" src="https://github.com/user-attachments/assets/32dd629d-72e8-467a-baf6-84e2986da5fa" />  
+
+## WEB  
+### www et blog accessible  
+<img width="733" height="264" alt="image" src="https://github.com/user-attachments/assets/4183d059-47b9-43d0-a353-637dcc3d569e" />  
+
+### /products.php liste les produits  
+<img width="1900" height="156" alt="image" src="https://github.com/user-attachments/assets/084aad64-84d2-4f22-af0a-9aba72203232" />  
+
+### VPS sécurisé  
+<img width="471" height="476" alt="image" src="https://github.com/user-attachments/assets/24f89bd7-b3f5-4950-9620-f3b4c3aa9b4c" />  
+
+### utilisateur non privilégié  
+
+
+
+### DB isolé de nginx  
+
+<img width="1036" height="976" alt="image" src="https://github.com/user-attachments/assets/3dd21cb7-c684-4109-9ce3-98fdbdff982c" />
+
+<img width="1051" height="963" alt="image" src="https://github.com/user-attachments/assets/cce75b21-215a-412e-a4df-0cab34e4ff80" />
+
+
+### www et blog : certificats valides  
+<img width="572" height="407" alt="image" src="https://github.com/user-attachments/assets/352e8f30-f7bf-44a1-96d6-bee0597bc452" />
+
+
+
+
+
+
